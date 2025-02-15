@@ -39,7 +39,23 @@ El objetivo principal de esta práctica es capacitar a los estudiantes en la com
 
 # Desarrollo
 
-## Sección 1:  Descarga y configuración de la máquinas virtuales para el Dual Boot
+## Sección 1: Script o comando para monitorizar el uso de recursos por un proceso.
+
+### 1. Creación del Script:
+
+Se realiza un script para monitorear los procesos de la computadora. Este script pedirá un PID como primer paso, después verificara si el PID proporcionado es correcto y de ser así mostrara la hora en la que empezó a monitorear el proceso y mostrara en pantalla los recursos que está consumiendo en ese momento, en este caso los recursos que mostrara son el CPU y la memoria. Posteriormente el script estaría monitoreando cada minuto los recursos que está consumiendo el proceso activo. Ahora de ser el caso de que el PID proporcionado no está activo o no es correcto el usuario observara un mensaje de que el PID está inactivo por lo cual se usó la salida de exit 1 que indica cuando el script finalizó con errores. De ser necesario se puede cambiar cada cuando tiempo quiere que indique la salida de los procesos monitoreados.
+
+* 1.1. Creamos un archivo .sh para el script donde escribiremos los comandos y líneas de códigos. En este caso, le ponemos por nombre `monitorear_proceso.sh`. 
+
+```bash 
+grub-customizer
+``` 
+
+
+
+
+
+## Sección 2:  Descarga y configuración de la máquinas virtuales para el Dual Boot
 
 ### 1. Instalación de Windows:
 
