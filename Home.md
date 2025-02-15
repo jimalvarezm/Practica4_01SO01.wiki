@@ -45,14 +45,60 @@ El objetivo principal de esta práctica es capacitar a los estudiantes en la com
 
 Se realiza un script para monitorear los procesos de la computadora. Este script pedirá un PID como primer paso, después verificara si el PID proporcionado es correcto y de ser así mostrara la hora en la que empezó a monitorear el proceso y mostrara en pantalla los recursos que está consumiendo en ese momento, en este caso los recursos que mostrara son el CPU y la memoria. Posteriormente el script estaría monitoreando cada minuto los recursos que está consumiendo el proceso activo. Ahora de ser el caso de que el PID proporcionado no está activo o no es correcto el usuario observara un mensaje de que el PID está inactivo por lo cual se usó la salida de exit 1 que indica cuando el script finalizó con errores. De ser necesario se puede cambiar cada cuando tiempo quiere que indique la salida de los procesos monitoreados.
 
-* 1.1. Creamos un archivo .sh para el script donde escribiremos los comandos y líneas de códigos. En este caso, le ponemos por nombre `monitorear_proceso.sh`. 
+* 1.1. Creamos un archivo .sh para el script donde escribiremos los comandos y líneas de códigos. En este caso, le ponemos por nombre `process-monitoring.sh`. 
 
 ```bash 
-grub-customizer
+process-monitoring.sh
 ``` 
+![image](https://github.com/user-attachments/assets/79002188-81e0-43cf-8b27-82e3e9f90c0e)
+
+* 1.2. Luego de haber creado el script `.sh`, con el comando: `sudo nano process-monitoring.sh`, para luego empezar a escribir las líneas de código y comando para el script.
+
+![Screenshot 2025-02-15 111938](https://github.com/user-attachments/assets/3960bf3c-6fd9-4be7-91e0-603d6e0c34fc)
+
+* 1.3. Le damos permiso de ejecución al script.
+```bash 
+sudo chmod +x process-monitoring.sh
+``` 
+![image](https://github.com/user-attachments/assets/2d715c89-662d-4720-b252-d789735de9b4)
+
+* 1.4. Ejecutamos el script con el siguiente comando:
+```bash 
+sudo ./process-monitoring.sh
+``` 
+![image](https://github.com/user-attachments/assets/20ea9603-989c-4c39-9c2b-c6ca14911722)
+
+Como se puede ver, el script opera correctamente y notifica al usuario cada minuto sobre los recursos que está utilizando el proceso seleccionado para la ejecución del script. Si el usuario desea dejar de monitorear, puede interrumpirlo utilizando la combinación de teclas `Ctrl+C`.
 
 
+### 2. Cambiar la prioridad de los procesos con `nice`.
 
+Para ejecutar una aplicación con la prioridad deseada, utilizaremos el comando `nice`. Por ejemplo, si deseamos iniciar el navegador Firefox con una prioridad más alta, podemos emplear el siguiente comando: `nice -n -5 firefox &`. Es importante señalar que el símbolo `&` se utiliza al final del comando para liberar la terminal y permitir que siga operando.
+
+* 2.1. Ejecutamos el siguiente comnado para iniciar Firefox con una prioridad más alta:
+```bash 
+nice -n -5 firefox &
+``` 
+![Screenshot 2025-02-15 113758](https://github.com/user-attachments/assets/3bbee4e0-3599-4d9e-8c91-d43561505542)
+
+![Screenshot 2025-02-15 114046](https://github.com/user-attachments/assets/48f4f86c-1a5e-4164-a952-0dd068f81336)
+
+* 2.2. Ejecutamos `htop` para ver que la orden de prioridad ha cambiado efectivamente.
+
+![Screenshot 2025-02-15 114128](https://github.com/user-attachments/assets/84bff1b5-b82a-4886-bf93-a8939894e65d)
+
+
+### 3. Cambiar la prioridad de los procesos
+El uso del comando renice es bastante similar pero varia en algo mientras que para usar `nice`es para abrir el proceso, `renice` en cambio es utilizado para cambiar el orden de prioridad de un proceso ya activo. En este caso se utiliza de la siguiente forma:
+
+*3.1. Ejecutamos el siguiente comando para ver que si funcionó el cambio que se utilizó con el comando `htop`:
+
+```bash 
+sudo renice -10 3721
+``` 
+![Screenshot 2025-02-15 114908](https://github.com/user-attachments/assets/f173a09c-66a9-4dd6-90ad-47736e5f3025)
+
+***
 
 
 ## Sección 2:  Descarga y configuración de la máquinas virtuales para el Dual Boot
