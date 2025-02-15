@@ -39,11 +39,91 @@ El objetivo principal de esta práctica es capacitar a los estudiantes en la com
 
 # Desarrollo
 
+## Sección 1:  Descarga y configuración de la máquinas virtuales para el Dual Boot
 
+### 1. Instalación de Windows:
 
+**1.1. Se descargó la imagen ISO de Windows 10 desde el sitio oficial de Microsoft.**
+![image](https://github.com/user-attachments/assets/c93dcc4a-eb1a-47c5-8524-8554b3126d6c)
+![image](https://github.com/user-attachments/assets/46801c53-690c-4477-ae3c-e28694991b9f)
 
+**1.2. En VirtualBox, se creó una nueva máquina virtual con el nombre Windows 10.**
+![image](https://github.com/user-attachments/assets/913c5bfe-4fa6-47f7-a04d-d136d921523d)
 
+**1.3. Se configuraron los parámetros de hardware (RAM, procesador, almacenamiento).**
+![image](https://github.com/user-attachments/assets/74d01a85-0d1c-4989-98af-6e525535cab9)
 
+**1.4. Instalación de Windows.**
+![image](https://github.com/user-attachments/assets/65fd7638-a618-4220-9345-c15fbd73167f)
+![image](https://github.com/user-attachments/assets/9a92ee4d-9eb0-47aa-a826-4fdc91ca6ced)
+
+* Elegimos la versión de Windows 10 a instalar (Windows 10 Pro).
+![image](https://github.com/user-attachments/assets/64e12131-a0e2-4982-a482-d4619be4de23)
+
+* Luego, creamos la partición de disco para Windows y se inició la instalación.
+![image](https://github.com/user-attachments/assets/fcf14a31-e4c6-4266-b5a0-6103e9ea72eb)
+![image](https://github.com/user-attachments/assets/8dc9655c-41c9-45a1-a8f4-3f0561f0bccd)
+![image](https://github.com/user-attachments/assets/80f4cb73-a59d-4808-8961-b20d1c28d902)
+![image](https://github.com/user-attachments/assets/18537efa-e907-4135-9666-07d67d8a0397)
+
+### 2. Instalación de Ubuntu:
+
+* 2.1 Luego de haber creado la máquina virtual nueva con el ISO de la distribución de Ubuntu que usamos, haber otorgado los recursos de hardware necesarios, iniciamos la VM, para la instalación del sistema operativo.   
+![image](https://github.com/user-attachments/assets/8f1cd851-64eb-40db-b83b-6fdd1811da4f)
+![image](https://github.com/user-attachments/assets/90c4c122-8851-4966-9249-07a30ccc2ffd)
+
+* 2.2. Configuramos las particiones manualmente, asignando espacio al sistema raíz `/`, `swap` y `home`.
+![image](https://github.com/user-attachments/assets/db3d4bf9-d7fb-4ad3-99bf-b6aa2d7ecff1)
+
+* 2.3. Creamos la cuenta de usuario a usar dentro del sistema y completar la instalación.
+![image](https://github.com/user-attachments/assets/9222ca9f-0f0c-44b4-b227-a6d73011e701)
+
+* 2.4. Una vez instalado Ubuntu, reiniciamos la VM y verificamos el funcionamiento del Dual Boot.
+![image](https://github.com/user-attachments/assets/eb029dff-da3e-4209-ada1-e8df501bd78c)
+
+### 3. Personalización del gestor de arranque GRUB
+
+Para mejorar la presentación del menú de arranque, se personalizó `GRUB `con una imagen representativa de la Universidad de Cuenca.
+
+* 3.1. Con el siguiente comando, actualizamos primero el sistema.
+```bash
+sudo apt update && sudo apt upgrade -y
+```
+![image](https://github.com/user-attachments/assets/ed807d68-16e3-4699-bc89-caa2b440e5fa)
+
+* 3.2. Instalamos el GRUB Customizer.
+ ```bash
+sudo add-apt-repository ppa:danielrichter2007/grub-customizer
+```
+
+```bash 
+sudo apt update
+```
+
+```bash 
+sudo apt install grub-customizer -y
+```
+![image](https://github.com/user-attachments/assets/b1b7cde0-afce-463d-a436-39be90b4b5bb)
+
+![image](https://github.com/user-attachments/assets/98017ecf-5d7b-4120-875c-f008b2de0e38)
+
+![image](https://github.com/user-attachments/assets/232e0c81-f58d-484b-8907-3974ae9ef83e)
+
+![image](https://github.com/user-attachments/assets/2f588ea5-7431-4945-8de9-f916676a8d03)
+
+![image](https://github.com/user-attachments/assets/de208a7b-0a12-43b4-9e9d-91b4b9e58dd9)
+
+* 3.3. Finalmente, configuramos el fondo de GRUB.
+
+Ejecutandos el siguiente comando, para iniciar GRUB-Customizer:
+```bash 
+grub-customizer
+```
+
+* 3..4. Seleccionamos la opción de `modificar el fondo de GRUB`, para así cargar la imagen de la Universidad de Cuenca. Una vez hechos estos cambios, lo aplicamos  y reiniciamos la máquina para verificar la personalización. 
+
+![image](https://github.com/user-attachments/assets/d470e98c-db0b-4add-91e8-9b4dcc2daf21)
+![image](https://github.com/user-attachments/assets/cc6dbfe0-9436-438f-94a4-4e0214af6b90)
 
 
 
@@ -52,12 +132,29 @@ El objetivo principal de esta práctica es capacitar a los estudiantes en la com
 
 
 # Conclusiones
+La realización de esta práctica ha permitido nos ha permitido adquirir un entendimiento integral sobre la gestión de procesos en sistemas operativos, destacando la importancia de cada etapa del ciclo de vida de un proceso, desde su creación hasta su finalización. A través de la implementación y optimización de algoritmos de planificación, de esta forma hemos podido observar cómo estas técnicas impactan directamente en el rendimiento del sistema, mejorando la eficiencia en el uso de recursos.
 
+Asimismo, se ha enfatizado la relevancia del monitoreo de procesos, proporcionandonos las herramientas necesarias para gestionar prioridades y realizar ajustes en tiempo real. Esta experiencia práctica ha sido fundamental para consolidar nuestros conocimientos teóricos adquiridos en el aula, ofreciendo un entorno controlado donde podamos nosotros, como estudiantes en formación profesional, aplicar conceptos complejos de manera efectiva.
+
+El análisis del proceso de arranque del sistema operativo ha sido otro aspecto crucial de esta práctica. Comprender la secuencia de inicialización del hardware y la carga del sistema operativo es esencial para garantizar una administración adecuada de los recursos y una puesta en marcha eficiente. Esta comprensión no solo es vital nuestro desarrollo académico, sino que también nos prepara para enfrentar desafíos en entornos profesionales.
 
 # Recomendaciones
+*Continuar explorando diferentes algoritmos de planificación, incluyendo sus ventajas y desventajas, para desarrollar una comprensión más robusta de cómo afectan el rendimiento del sistema.
 
+* Implementar prácticas adicionales que incluyan herramientas de monitoreo avanzadas, permitiendonos analizar el comportamiento de los procesos en situaciones de carga elevada y optimizar la gestión de recursos.
+
+* Para fortalecer la comprensión del proceso de arranque, se aconseja realizar simulaciones que nos permitan experimentar con diferentes configuraciones de hardware y sistemas operativos, observando cómo estas variables afectan la inicialización y el rendimiento.
+
+* Promover el trabajo en equipo durante la realización de proyectos relacionados con la gestión de procesos puede enriquecer el aprendizaje, fomentando el intercambio de ideas y la resolución conjunta de problemas.
+
+* Dada la rápida evolución de la tecnología, es esencial que nos mantengamos actualizados sobre las últimas tendencias y desarrollos en la gestión de sistemas operativos y virtualización, lo cual es crucial para nuestra formación profesional y académica.
 
 # Referencias
+* Microsoft, “Descarga de Windows 10 ISO.” Disponible en: [LINK](https://www.microsoft.com.)
+* Canonical, “Ubuntu Installation Guide.” Disponible en: [LINK](https://ubuntu.com.)
+* Oracle, “Creating and Configuring Virtual Machines in VirtualBox.” Disponible en: [LINK](https://www.virtualbox.org.)
+* D. Richter, “GRUB Customizer Documentation,” 2025. Disponible en: [LINK](https://launchpad.net/grub-customizer).
+* Linux para Todos, “Cómo personalizar GRUB con GRUB Customizer,” YouTube, 2025. Disponible en: [LINK](https://youtu.be/59--Y3FguVs).
 
 
 
